@@ -20,9 +20,10 @@ T = length(x)/fs
 times = dt:dt:T
 
 # ? -------------------- Preprocessing - lowpass + notch ------------------- ? #
-flt(x) = x  |> x -> filtfilt(digitalfilter(Bandpass(5, 200; fs), design), x) #=
-       =#   |> x -> filtfilt(digitalfilter(Bandstop(58, 62; fs), design), x) #=
-       =#   |> x -> filtfilt(digitalfilter(Bandstop(115, 125; fs), design), x)
+Wn(f...) = 2 .* f ./ fs # Normalized frequencies work with every DSP version
+flt(x) = x  |> x -> filtfilt(digitalfilter(Bandpass(Wn(5, 200)...), design), x) #=
+       =#   |> x -> filtfilt(digitalfilter(Bandstop(Wn(58, 62)...), design), x) #=
+       =#   |> x -> filtfilt(digitalfilter(Bandstop(Wn(115, 125)...), design), x)
 
 y = flt(x)
 

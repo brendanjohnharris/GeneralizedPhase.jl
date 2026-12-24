@@ -66,7 +66,8 @@ function _generalized_phase(x::AbstractVector, fs, lp = 0.0)
 end
 
 function _phasefilter(x, fs; band = [5, 40])
-    filtfilt(digitalfilter(Bandpass(band...; fs), Butterworth(4)), x)
+    Wn = 2 .* band ./ fs # Normalized here because DSP 0.8 moved the `fs` keyword
+    filtfilt(digitalfilter(Bandpass(Wn...), Butterworth(4)), x)
 end
 function generalized_phase(x, fs, args...; kw...)
     _generalized_phase(_phasefilter(x, fs; kw...), fs, args...)
