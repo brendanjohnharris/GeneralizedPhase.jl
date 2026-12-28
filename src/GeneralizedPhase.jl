@@ -24,6 +24,7 @@ end
 # Instantaneous freq. by taking the angle of the product of current and previous 𝑠
 function ifreq!(𝑠::AbstractVector, 𝛥𝑡)
     (𝑠[1:(end - 1)] .= angle.(𝑠[2:end] .* conj.(𝑠[1:(end - 1)])) ./ (2 * π * 𝛥𝑡))
+    𝑠[end] = 0 # There is no next sample. The MATLAB version uses 0 as well
 end
 ifreq(x, args...) = (y = deepcopy(x); ifreq!(y, args...); y |> real)
 
